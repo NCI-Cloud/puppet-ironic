@@ -79,36 +79,26 @@
 #   (optional) Log facility of the dnsmasq process to server tftp server.
 #   Defaults to undef
 #
-# DEPRECATED PARAMETERS
-#
-# [*enable_ppc64le*]
-#   (optional) Boolean value to dtermine if ppc64le support should be enabled
-#   Defaults to undef
-#
 class ironic::pxe (
-  $package_ensure          = 'present',
-  $tftp_root               = '/tftpboot',
-  $http_root               = '/httpboot',
-  $http_port               = '8088',
-  $pxelinux_path           = $::ironic::params::pxelinux_path,
-  $syslinux_path           = $::ironic::params::syslinux_path,
-  $syslinux_files          = $::ironic::params::syslinux_files,
-  $tftp_bind_host          = undef,
-  $ipxe_name_base          = $::ironic::params::ipxe_name_base,
-  $uefi_ipxe_bootfile_name = $::ironic::params::uefi_ipxe_bootfile_name,
-  $uefi_pxe_bootfile_name  = 'bootx64.efi',
-  $tftp_use_xinetd         = $::ironic::params::xinetd_available,
-  $dnsmasq_log_facility    = undef,
-  # DEPRECATED PARAMETERS
-  $enable_ppc64le          = undef
+  $package_ensure             = 'present',
+  Boolean $manage_service     = true,
+  Boolean $enabled            = true,
+  $tftp_root                  = '/tftpboot',
+  $http_root                  = '/httpboot',
+  $http_port                  = 8088,
+  $pxelinux_path              = $::ironic::params::pxelinux_path,
+  $syslinux_path              = $::ironic::params::syslinux_path,
+  $syslinux_files             = $::ironic::params::syslinux_files,
+  $tftp_bind_host             = undef,
+  $ipxe_name_base             = $::ironic::params::ipxe_name_base,
+  $uefi_ipxe_bootfile_name    = $::ironic::params::uefi_ipxe_bootfile_name,
+  $uefi_pxe_bootfile_name     = 'bootx64.efi',
+  Boolean $tftp_use_xinetd    = $::ironic::params::xinetd_available,
+  $dnsmasq_log_facility       = undef,
 ) inherits ironic::params {
 
   include ironic::deps
   include ironic::pxe::common
-
-  if $enable_ppc64le != undef {
-    warning('The ironic::pxe::enable_ppc64le parameter is deprecated and has no effect.')
-  }
 
   $tftp_root_real = pick($::ironic::pxe::common::tftp_root, $tftp_root)
   $http_root_real = pick($::ironic::pxe::common::http_root, $http_root)

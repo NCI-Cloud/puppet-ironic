@@ -71,7 +71,8 @@
 #
 class ironic::api (
   $package_ensure               = 'present',
-  $enabled                      = true,
+  Boolean $manage_service       = true,
+  Boolean $enabled              = true,
   $service_name                 = $::ironic::params::api_service,
   $host_ip                      = '0.0.0.0',
   $port                         = '6385',

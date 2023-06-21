@@ -84,10 +84,6 @@
 #
 class ironic::json_rpc (
   $auth_strategy             = 'keystone',
-  $http_basic_auth_user_file = $::os_service_default,
-  $host_ip                   = $::os_service_default,
-  $port                      = $::os_service_default,
-  $use_ssl                   = false,
   $auth_type                 = 'password',
   $auth_url                  = $::os_service_default,
   $project_name              = 'services',

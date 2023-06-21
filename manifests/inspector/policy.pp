@@ -42,9 +42,6 @@
 #    Defaults to false.
 #
 class ironic::inspector::policy (
-  $enforce_scope        = $::os_service_default,
-  $enforce_new_defaults = $::os_service_default,
-  $policies             = {},
   $policy_path          = '/etc/ironic-inspector/policy.yaml',
   $policy_dirs          = $::os_service_default,
   $purge_config         = false,
@@ -52,8 +49,6 @@ class ironic::inspector::policy (
 
   include ironic::deps
   include ironic::params
-
-  validate_legacy(Hash, 'validate_hash', $policies)
 
   $policy_parameters = {
     policies     => $policies,
